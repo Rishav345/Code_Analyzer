@@ -3,13 +3,13 @@ const aiService = require("../services/ai.service")
 
 module.exports.getReview = async (req, res) => {
 
-    const code = req.body.code;
+    const prompt = req.query.prompt;
 
-    if (!code) {
+    if (!prompt) {
         return res.status(400).send("Prompt is required");
     }
 
-    const response = await aiService(code);
+    const response = await aiService(prompt);
 
 
     res.send(response);
